@@ -1,0 +1,225 @@
+*{
+    margin:0;
+    /* padding:0; */
+    box-sizing: border-box;
+    font-family:monospace;
+    color: #d6d6d6;
+}
+
+h1{
+  backdrop-filter: blur(20px);
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 10px;
+  
+}
+
+.main-wrapper{
+    height:100dvh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: url("./img/cyberpunkcity-purple.png") no-repeat center center;  /* fallback for old browsers */
+    /* background: -webkit-linear-gradient(to right, #434343, #000000);  /* Chrome 10-25, Safari 5.1-6 */
+    /* background: linear-gradient(to right, #434343, #000000); W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  
+  
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+  border:1px solid transparent;
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #51284e;
+  border:1px solid transparent;
+  /* border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px; */
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #424e6b;
+}
+
+
+.list-container{
+    height:70dvh;
+    width: 80vw;
+    padding:1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap:20px;
+    border-radius: 15px;
+    backdrop-filter: blur(20px);
+
+}
+
+.list{
+    /* background: #4B79A1;  
+    background: -webkit-linear-gradient(to right, #283E51, #4B79A1);
+    background: linear-gradient(to right, #283E51, #4B79A1);  */
+    backdrop-filter: blur(20px);
+    border: 1px solid transparent;
+    width: 100%;
+    height: 95%;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    border-radius: 10px;
+    padding:0.5rem;
+}
+
+.input{
+    min-width: 50vw;
+    height:auto;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap:10px;
+    
+    
+}
+
+#taskList{
+    min-width: 100%;
+    padding:0.5rem;
+}
+
+.input input{
+    width: 100%;
+    backdrop-filter: blur(20px);
+    background: transparent;  
+    height:20px;
+    /* background: -webkit-linear-gradient(to right, #283E51, #4B79A1);  
+    background: linear-gradient(to right, #283E51, #4B79A1); */
+    border-radius: 5px;
+    padding:0.5rem;
+    font-size: clamp(1rem, 2vw, 1rem);
+    border: 1px solid transparent;
+    box-shadow: -1px 1px 1px 0px rgba(255,255,255,0.6);
+}
+
+input:focus{
+  outline: none;
+  outline-width:0;
+}
+
+ul{
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    
+}
+
+li{
+    background: transparent;
+    width: 100%;
+    min-height:20px;
+    overflow-wrap: normal;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    /* text-justify: auto; */
+    border-radius: 5px;
+    padding-left: 0.5rem;
+    font-size: 10pt;
+    /* border:1px solid black; */
+    /* box-shadow: rgba(255, 255, 255, 0.15) 1.95px 1.95px 2.6px; */
+    box-shadow: rgba(255, 255, 255, 0.15) 0px 3px 8px;
+    box-sizing: border-box;
+    
+}
+
+.done{
+    text-decoration: line-through;
+    opacity: 0.5;
+    transition: all 1s ease;
+}
+
+.deleteTask{
+    color:red;
+    font-size: 13pt;
+}
+
+.taskDone{
+    color:green;
+    font-size: 13pt;
+    
+}
+
+.btnCont{
+    text-align: end;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#addTaskBtn{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size:clamp(1.5rem, 2vw, 2rem);
+    font-weight: 500;
+    height:20px;
+    
+    
+}
+
+
+button{
+  background: transparent;
+  border-radius: 5px;
+  height:20px;
+  width: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  text-justify: center;
+  border:1px solid transparent;
+}
+
+button:hover{
+  box-shadow: 0px 0px 8px 0px rgba(255,255,255,0.5);
+}
+
+button:active{
+  box-shadow: 0px 0px 8px 0px rgba(255,255,255,1);
+}
+
+@media (max-width:400px){
+    .btnCont{
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap:10px;
+    }
+
+    li{
+      height:auto;
+      align-items: start;
+      /* text-justify: auto; */
+    }
+
+    button{
+      height:15px;
+    }
+
+}
+
