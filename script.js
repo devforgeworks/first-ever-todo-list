@@ -1,13 +1,21 @@
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 const input = document.getElementById("new-task");
+const addTask = document.getElementById("add-task");
 
 
+window.addEventListener("DOMContentLoaded", () =>{
+    input.focus();
+});
 
-
+document.addEventListener("click", () =>{
+    input.focus();
+});
 
 // Add task to the list
-addTaskBtn.addEventListener("click", function(){
+addTask.addEventListener("submit", (event) =>{
+
+    event.preventDefault();
     
     let inputText = input.value;
     let newListItem = document.createElement("li");
@@ -36,6 +44,7 @@ addTaskBtn.addEventListener("click", function(){
     taskList.appendChild(newListItem);
     
     input.value = "";
+    input.focus();
 
 });
 
@@ -45,7 +54,10 @@ taskList.addEventListener("click", (event) =>{
     if(event.target.matches(".deleteTask")){
         event.target.closest("li").remove();
     } else if(event.target.matches(".taskDone")){
-        event.target.closest("li").classList.add("done");
+        event.target.closest("li").classList.toggle("done");
+        
     }
+
+    input.focus();
 });
 
