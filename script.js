@@ -19,9 +19,6 @@ let array = [];
 
 addTask.addEventListener("submit", (event) =>{
 
-
-
-
     event.preventDefault();
 
     const inputText = input.value;
