@@ -6,12 +6,12 @@
 }
 
 body{
-    height: 100vh;
+    height: 100dvh;
     width: 100vw;
     overflow-x: hidden;
     /* background: #0f1220; */
     background: linear-gradient(180deg, #0f1220 0%, #241734 100%) no-repeat center/cover;
-    overflow-y: hidden;
+    /* overflow-y: hidden; */
     color: salmon;
 }
 
