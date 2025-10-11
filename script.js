@@ -9,9 +9,9 @@ window.addEventListener("DOMContentLoaded", () => {
 
 });
 
-document.addEventListener("click", () =>{
-    input.focus();
-});
+// document.addEventListener("click", () =>{
+//     input.focus();
+// });
 
 let array = [];
 
@@ -52,6 +52,8 @@ addTask.addEventListener("submit", (event) =>{
     array.push(newTask);
     console.log(array.length);
     taskCount.innerText = array.length;
+
+    input.focus();
 
 });
 
