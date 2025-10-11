@@ -1,63 +1,67 @@
-const addTaskBtn = document.getElementById("addTaskBtn");
-const taskList = document.getElementById("taskList");
-const input = document.getElementById("new-task");
+const list = document.getElementById("list");
 const addTask = document.getElementById("add-task");
+const input = document.getElementById("input-text");
+const formBtn = document.getElementById("form-btn");
+let taskCount = document.getElementById ("task-count");
 
-
-window.addEventListener("DOMContentLoaded", () =>{
+window.addEventListener("DOMContentLoaded", () => {
     input.focus();
+
 });
 
 document.addEventListener("click", () =>{
     input.focus();
 });
 
-// Add task to the list
+let array = [];
+
+
+
 addTask.addEventListener("submit", (event) =>{
 
+
+
+
     event.preventDefault();
+
+    const inputText = input.value;
+
+    const newTask = document.createElement("li");
     
-    let inputText = input.value;
-    let newListItem = document.createElement("li");
+    const buttonBox = document.createElement("div");
+    const doneBtn = document.createElement("button");
+    const deleteBtn = document.createElement("button");
 
-    // Create a element for the button and set innerHTML
-    // and set the class of the button to taskDone
-    let buttonContainer = document.createElement("div");
-    let doneTaskBtn = document.createElement("button");
-    let deleteBtn = document.createElement("button");
+    buttonBox.classList.add("button-box");
+    doneBtn.innerHTML = "&#10004;";
+    doneBtn.classList.add("doneBtn");
+    deleteBtn.innerHTML = "&#10006;";
+    deleteBtn.classList.add("deleteBtn");
 
-    doneTaskBtn.classList.add("taskDone");
-    deleteBtn.classList.add("deleteTask");
-    
-    buttonContainer.classList.add("btnCont");
-    doneTaskBtn.innerHTML="&check;";
-    deleteBtn.innerHTML = "X";
-
-    // First apend the buttons to the container, then 
-    // the container to the list.
-    newListItem.innerText = inputText;
-    buttonContainer.appendChild(doneTaskBtn);
-    buttonContainer.appendChild (deleteBtn);
+    buttonBox.appendChild(deleteBtn);
+    buttonBox.appendChild(doneBtn);
     
 
-    newListItem.appendChild(buttonContainer);
-    taskList.appendChild(newListItem);
-    
+    newTask.innerText = inputText;
+    newTask.appendChild(buttonBox);
+
+    list.appendChild(newTask);
+
     input.value = "";
-    input.focus();
+
+    array.push(newTask);
+    console.log(array.length);
+    taskCount.innerText = array.length;
 
 });
 
-
-taskList.addEventListener("click", (event) =>{
-
-    if(event.target.matches(".deleteTask")){
+list.addEventListener("click", (event) =>{
+    if(event.target.matches(".deleteBtn")){
         event.target.closest("li").remove();
-    } else if(event.target.matches(".taskDone")){
+        array.pop();
+        taskCount.innerText = array.length;
+        console.log(array.length);
+    } else if(event.target.matches(".doneBtn")){
         event.target.closest("li").classList.toggle("done");
-        
     }
-
-    input.focus();
 });
-
